@@ -1,0 +1,118 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Helmet } from "react-helmet";
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const products = [
+    { id: 1, title: "Угловой диван", img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7" },
+    { id: 2, title: "Кухня на заказ", img: "https://images.unsplash.com/photo-1556912167-f556f1f39fdf" },
+    { id: 3, title: "Шкаф-купе", img: "https://images.unsplash.com/photo-1595526114035-45c8e5b02b7d" },
+  ];
+
+  return (
+    <>
+      {/* SEO */}
+      <Helmet>
+        <title>Мебель на заказ | WALLMANN</title>
+        <meta name="description" content="Мебель на заказ в современном стиле. Качество, дизайн, гарантия." />
+      </Helmet>
+
+      {/* NAVBAR */}
+      <nav className="fixed top-0 w-full bg-white shadow z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <span className="text-2xl font-bold">WALLMANN</span>
+
+          <div className="hidden md:flex gap-8">
+            <a href="#about">О нас</a>
+            <a href="#products">Каталог</a>
+            <a href="#contact">Контакты</a>
+          </div>
+
+          <button className="md:hidden text-2xl" onClick={() => setMenuOpen(true)}>☰</button>
+        </div>
+      </nav>
+
+      {/* MOBILE MENU */}
+      {menuOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-70 z-50 flex justify-center items-center">
+          <div className="bg-white p-8 rounded text-center space-y-6">
+            <a onClick={() => setMenuOpen(false)} href="#about">О нас</a><br />
+            <a onClick={() => setMenuOpen(false)} href="#products">Каталог</a><br />
+            <a onClick={() => setMenuOpen(false)} href="#contact">Контакты</a><br />
+            <button onClick={() => setMenuOpen(false)} className="mt-4 text-red-500">Закрыть</button>
+          </div>
+        </div>
+      )}
+
+      {/* HERO */}
+      <section className="h-screen bg-cover bg-center"
+        style={{ backgroundImage: "url(https://images.unsplash.com/photo-1600585154340-be6161a56a0c)" }}>
+        <div className="h-full bg-black bg-opacity-50 flex items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-7xl mx-auto px-6 text-white"
+          >
+            <h1 className="text-5xl font-bold mb-4">Мебель на заказ</h1>
+            <p className="text-xl mb-6">Современный дизайн и индивидуальный подход</p>
+            <a href="#contact" className="bg-blue-700 px-6 py-3 rounded">
+              Заказать
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="py-20 max-w-5xl mx-auto px-6 text-center">
+        <h2 className="text-3xl font-bold mb-6">О компании</h2>
+        <p className="text-gray-600">
+          Мы изготавливаем мебель на заказ в современном стиле. Используем качественные материалы,
+          работаем по индивидуальным размерам и даем гарантию.
+        </p>
+      </section>
+
+      {/* PRODUCTS */}
+      <section id="products" className="py-20 bg-gray-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-3xl font-bold text-center mb-12">Каталог</h2>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {products.map(p => (
+              <motion.div
+                key={p.id}
+                whileHover={{ scale: 1.05 }}
+                className="bg-white rounded shadow overflow-hidden"
+              >
+                <img src={p.img} className="h-56 w-full object-cover" />
+                <div className="p-4 font-semibold text-center">{p.title}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="py-20">
+        <div className="max-w-xl mx-auto px-6">
+          <h2 className="text-3xl font-bold text-center mb-8">Связаться с нами</h2>
+
+          <form className="space-y-4">
+            <input className="w-full border p-3" placeholder="Имя" />
+            <input className="w-full border p-3" placeholder="Телефон" />
+            <textarea className="w-full border p-3 h-32" placeholder="Сообщение" />
+            <button className="w-full bg-blue-700 text-white py-3">
+              Отправить
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-gray-900 text-gray-300 py-6 text-center">
+        © 2026 WALLMANN — Мебель на заказ
+      </footer>
+    </>
+  );
+}
